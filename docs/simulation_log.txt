@@ -1,0 +1,101 @@
+==============================================================================
+F3-ABS — RINGKASAN HASIL SIMULASI
+==============================================================================
+Massa total (ABS 100% infill) : 18.03 g  (volume 17338 mm^3)
+   - pelat_dasar       11472 mm^3  11.93 g  (66.2%)
+   - badan_atas          761 mm^3   0.79 g  ( 4.4%)
+   - rusuk              2678 mm^3   2.79 g  (15.4%)
+   - post_kamera        1410 mm^3   1.47 g  ( 8.1%)
+   - backstop           1016 mm^3   1.06 g  ( 5.9%)
+
+Kantilever L = 46.79 mm (root s=28.21 mm, motor r=75.00 mm)
+Dorong maks 320 g : M= 146.87 N.mm  sigma_atas= 2.57 MPa  sigma_bawah= 1.36 MPa  delta=0.211 mm (0.26°)
+Impak 30 g        : M= 150.11 N.mm  sigma_atas= 2.63 MPa  sigma_bawah= 1.39 MPa  delta=0.215 mm (0.26°)
+Impak 100 g       : M= 500.35 N.mm  sigma_atas= 8.77 MPa  sigma_bawah= 4.62 MPa  delta=0.718 mm (0.88°)
+SF yield (impak 30 g)  : 11.40
+SF yield (impak 100 g) : 3.42
+SF allow statis (SF=2) impak 100 g: 1.71
+SF lelah dorong maks : 2.72
+
+Kekakuan ujung k = 14.90 N/mm, m_eff = 10.64 g
+Frekuensi lentur lengan / roll-pitch : 188.4 Hz
+Estimasi frekuensi yaw (torsi)       : 50.5 Hz
+Tegangan kritis tekuk lokal rusuk : 360 MPa  (SF 41)
+Bearing baut motor M2 (impak 100 g): 1.0 MPa (SF 26.2)
+Bearing baut FC M2 (impak 100 g)    : 1.4 MPa (SF 18.1)
+
+Validasi prop 3":
+   motor_radius: 75.0
+   adjacent_motor_spacing: 106.06601717798213
+   prop_tip_gap_adjacent_mm: 29.86601717798213
+   frame_max_radius: 62.233008588991055
+   prop_tip_radius: 113.1
+   prop_sweep_inner_radius_along_arm: 36.9
+   frame_inside_prop_disc: True
+   clearance_prop_to_center_body_mm: 8.686796564403565
+   clearance_prop_to_camera_assembly_mm: 6.151279391657972
+   clearance_prop_to_camera_assembly_at_motor: 44.251279391657974
+   z_prop_plane_above_bed_mm: 15.8
+   z_dangkal_max_above_bed_mm: 26.72707989746613
+   prop_plane_above_rusuk_mm: 7.0
+   pad_outer_radius: 84.2
+   pad_inside_prop_disc: True
+   camera_min_z_mm: 4.823728740940016
+   camera_max_z_mm: 29.17627125905998
+   camera_max_x_mm: 41.17627125905998
+   lens_tip_x_mm: 47.32400610532521
+
+Sweep tebal pelat:
+   base_t=  1.50  m=13.01 g  sig_100g= 11.7 MPa  d=1.99 mm  f=  113 Hz
+   base_t=  1.75  m=13.97 g  sig_100g= 11.0 MPa  d=1.49 mm  f=  130 Hz
+   base_t=  2.00  m=14.94 g  sig_100g= 10.4 MPa  d=1.19 mm  f=  146 Hz
+   base_t=  2.25  m=15.91 g  sig_100g=  9.8 MPa  d=0.99 mm  f=  160 Hz
+   base_t=  2.50  m=16.93 g  sig_100g=  9.3 MPa  d=0.84 mm  f=  174 Hz
+   base_t=  2.75  m=18.06 g  sig_100g=  8.9 MPa  d=0.74 mm  f=  186 Hz
+   base_t=  3.00  m=19.18 g  sig_100g=  8.4 MPa  d=0.65 mm  f=  198 Hz
+   base_t=  3.25  m=20.30 g  sig_100g=  8.0 MPa  d=0.58 mm  f=  209 Hz
+   base_t=  3.50  m=21.42 g  sig_100g=  7.6 MPa  d=0.53 mm  f=  220 Hz
+   base_t=  3.75  m=22.54 g  sig_100g=  7.3 MPa  d=0.48 mm  f=  231 Hz
+   base_t=  4.00  m=23.66 g  sig_100g=  6.9 MPa  d=0.44 mm  f=  241 Hz
+
+Sweep tinggi rusuk:
+   rib_h=  0.00  m=15.25 g  sig_100g= 30.7 MPa  d=8.64 mm  f=   54 Hz
+   rib_h=  0.50  m=15.48 g  sig_100g= 33.5 MPa  d=7.10 mm  f=   60 Hz
+   rib_h=  1.00  m=15.71 g  sig_100g= 32.6 MPa  d=5.57 mm  f=   67 Hz
+   rib_h=  1.50  m=15.94 g  sig_100g= 29.6 MPa  d=4.29 mm  f=   77 Hz
+   rib_h=  2.00  m=16.17 g  sig_100g= 26.0 MPa  d=3.29 mm  f=   88 Hz
+   rib_h=  2.50  m=16.41 g  sig_100g= 22.5 MPa  d=2.56 mm  f=  100 Hz
+   rib_h=  3.00  m=16.64 g  sig_100g= 19.4 MPa  d=2.02 mm  f=  112 Hz
+   rib_h=  3.50  m=16.87 g  sig_100g= 16.7 MPa  d=1.63 mm  f=  125 Hz
+   rib_h=  4.00  m=17.10 g  sig_100g= 14.5 MPa  d=1.34 mm  f=  138 Hz
+   rib_h=  4.50  m=17.33 g  sig_100g= 12.7 MPa  d=1.12 mm  f=  151 Hz
+   rib_h=  5.00  m=17.57 g  sig_100g= 11.1 MPa  d=0.95 mm  f=  164 Hz
+   rib_h=  5.50  m=17.80 g  sig_100g=  9.8 MPa  d=0.82 mm  f=  176 Hz
+   rib_h=  6.00  m=18.03 g  sig_100g=  8.8 MPa  d=0.72 mm  f=  188 Hz
+   rib_h=  6.50  m=18.26 g  sig_100g=  7.9 MPa  d=0.64 mm  f=  200 Hz
+   rib_h=  7.00  m=18.50 g  sig_100g=  7.1 MPa  d=0.57 mm  f=  211 Hz
+   rib_h=  7.50  m=18.73 g  sig_100g=  6.4 MPa  d=0.52 mm  f=  222 Hz
+   rib_h=  8.00  m=18.96 g  sig_100g=  5.8 MPa  d=0.47 mm  f=  232 Hz
+
+Sweep lebar root lengan:
+   arm_root_w= 10.00  m=17.52 g  sig_100g=  9.1 MPa  d=0.75 mm  f=  184 Hz
+   arm_root_w= 11.00  m=17.69 g  sig_100g=  9.0 MPa  d=0.74 mm  f=  186 Hz
+   arm_root_w= 12.00  m=17.84 g  sig_100g=  8.9 MPa  d=0.73 mm  f=  187 Hz
+   arm_root_w= 13.00  m=17.97 g  sig_100g=  8.8 MPa  d=0.72 mm  f=  188 Hz
+   arm_root_w= 14.00  m=18.09 g  sig_100g=  8.7 MPa  d=0.71 mm  f=  189 Hz
+   arm_root_w= 15.00  m=18.19 g  sig_100g=  8.7 MPa  d=0.71 mm  f=  190 Hz
+   arm_root_w= 16.00  m=18.30 g  sig_100g=  8.6 MPa  d=0.70 mm  f=  191 Hz
+   arm_root_w= 17.00  m=18.41 g  sig_100g=  8.6 MPa  d=0.70 mm  f=  192 Hz
+   arm_root_w= 18.00  m=18.52 g  sig_100g=  8.5 MPa  d=0.69 mm  f=  192 Hz
+
+Sweep wheelbase:
+   wheelbase=135.00  m=17.23 g  sig_100g=  7.3 MPa  d=0.33 mm  f=  278 Hz
+   wheelbase=140.00  m=17.47 g  sig_100g=  7.8 MPa  d=0.42 mm  f=  246 Hz
+   wheelbase=145.00  m=17.76 g  sig_100g=  8.3 MPa  d=0.55 mm  f=  216 Hz
+   wheelbase=150.00  m=18.03 g  sig_100g=  8.8 MPa  d=0.72 mm  f=  188 Hz
+   wheelbase=155.00  m=18.12 g  sig_100g=  9.2 MPa  d=0.94 mm  f=  164 Hz
+   wheelbase=160.00  m=18.12 g  sig_100g=  9.7 MPa  d=1.23 mm  f=  144 Hz
+
+Referensi pelat datar tanpa rusuk: m=15.25 g, sig=30.7 MPa, f=54 Hz
+
+Data disimpan: /home/user/frame/data/analysis.json
