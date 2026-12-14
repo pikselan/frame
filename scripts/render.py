@@ -103,10 +103,14 @@ def fill_geom(ax, geom, **kw):
     return patch
 
 
-def draw_geom_2d(ax, geom, facecolor, edgecolor="none", lw=0.6, alpha=1.0, zorder=2, hatch=None):
+def draw_geom_2d(ax, geom, facecolor, edgecolor="none", lw=0.6, alpha=1.0,
+                 zorder=2, hatch=None, ls=None):
+    kw = dict(facecolor=facecolor, edgecolor=edgecolor, lw=lw,
+              alpha=alpha, zorder=zorder, hatch=hatch)
+    if ls is not None:
+        kw["ls"] = ls
     for poly in iter_polys(geom):
-        fill_geom(ax, poly, facecolor=facecolor, edgecolor=edgecolor, lw=lw,
-                  alpha=alpha, zorder=zorder, hatch=hatch)
+        fill_geom(ax, poly, **kw)
 
 
 def dim_arrow(ax, p1, p2, text, offset=0.0, color=C_DIM, fontsize=9, ha="center",

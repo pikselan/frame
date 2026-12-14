@@ -1,0 +1,81 @@
+==============================================================================
+F3-V2 — RINGKASAN HASIL SIMULASI (dua pelat + guard sisi)
+==============================================================================
+Massa cetak (ABS 100% infill): 23.40 g  (volume 22504 mm^3)
+   - pelat_bawah       11897 mm^3   12.37 g
+   - post_kamera        1186 mm^3    1.23 g
+   - guard_sisi         4373 mm^3    4.55 g
+   - backstop           1059 mm^3    1.10 g
+   - pelat_atas         3988 mm^3    4.15 g
++ 6x stand-off M2x25 (~2.1 g) -> rakitan ± 25.5 g
+
+Kantilever L = 48.84 mm (root s=26.16 mm, motor r=75.00 mm), massa lengan = 2.68 g
+Penampang root: A=63.1 mm2  I=424.4 mm4  Zt=83.9  Zb=113.4  zbar=3.74
+thrust      : M= 153.26 N.mm  sigma_top= 1.83  sigma_bot= 1.35 MPa  delta=0.274 mm (0.32 deg)  SF_yield=16.42
+impact_30g  : M= 156.53 N.mm  sigma_top= 1.87  sigma_bot= 1.38 MPa  delta=0.279 mm (0.33 deg)  SF_yield=16.08
+impact_100g : M= 521.78 N.mm  sigma_top= 6.22  sigma_bot= 4.60 MPa  delta=0.931 mm (1.09 deg)  SF_yield=4.82
+SF lelah dorong maks: 3.83
+
+Kekakuan ujung k = 11.47 N/mm, m_eff = 10.63 g
+Frekuensi lentur lengan: 165.3 Hz, yaw (torsi): 82.4 Hz
+Bearing baut motor M2 (impak 100 g): 0.79 MPa (SF 31.4)
+Bearing baut FC M2: 1.15 MPa (SF 21.8)
+
+Referensi pelat datar TANPA guard:
+   m=18.86 g  sigma_100g=37.9 MPa  delta=11.45 mm  f=48 Hz
+
+Validasi V2:
+   wheelbase: 150.0
+   adjacent_motor_spacing: 106.06601717798213
+   prop_tip_gap_adjacent_mm: 29.86601717798213
+   prop_tip_radius: 113.1
+   frame_max_radius: 85.50000000000001
+   frame_inside_prop_disc: True
+   clearance_prop_to_core_mm: 10.73704909609773
+   clearance_prop_to_camera_assembly_mm: 7.020859235445753
+   clearance_prop_to_standoffs_mm: 13.02206196565183
+   z_prop_plane_above_bed_mm: 15.8
+   z_top_plate_above_bed_mm: 27.8
+   top_plate_above_prop_plane_mm: 12.0
+   clearance_backstop_to_top_plate_mm: 1.072920102533871
+   clearance_post_to_top_plate_mm: 7.300000000000001
+   camera_max_z_under_solid_plate: 23.815105512430126
+   clearance_camera_to_top_plate_solid_mm: 3.984894487569875
+   fork_lateral_gap_to_camera_mm: 0.6999999999999993
+   lens_tip_beyond_fork_mm: 2.8240061053252106
+   camera_min_z_mm: 4.823728740940016
+   camera_max_z_mm: 29.17627125905998
+   lens_tip_x_mm: 47.32400610532521
+
+Sweep base_t:
+   base_t=   1.50  m=17.75 g  sig_100g=  8.4 MPa  d=3.62 mm  f=  84 Hz
+   base_t=   1.75  m=18.84 g  sig_100g=  7.9 MPa  d=2.50 mm  f= 101 Hz
+   base_t=   2.00  m=19.92 g  sig_100g=  7.4 MPa  d=1.85 mm  f= 117 Hz
+   base_t=   2.25  m=21.01 g  sig_100g=  7.0 MPa  d=1.44 mm  f= 133 Hz
+   base_t=   2.50  m=22.10 g  sig_100g=  6.6 MPa  d=1.16 mm  f= 148 Hz
+   base_t=   2.75  m=23.19 g  sig_100g=  6.3 MPa  d=0.96 mm  f= 162 Hz
+   base_t=   3.00  m=24.27 g  sig_100g=  6.0 MPa  d=0.82 mm  f= 176 Hz
+   base_t=   3.25  m=25.36 g  sig_100g=  5.7 MPa  d=0.71 mm  f= 190 Hz
+   base_t=   3.50  m=26.45 g  sig_100g=  5.4 MPa  d=0.62 mm  f= 203 Hz
+   base_t=   4.00  m=28.62 g  sig_100g=  4.9 MPa  d=0.49 mm  f= 228 Hz
+
+Sweep wall_h:
+   wall_h=   0.00  m=18.86 g  sig_100g= 36.6 MPa  d=11.05 mm  f=  48 Hz
+   wall_h=   1.00  m=19.61 g  sig_100g= 28.9 MPa  d=5.93 mm  f=  65 Hz
+   wall_h=   2.00  m=20.37 g  sig_100g= 20.0 MPa  d=3.33 mm  f=  87 Hz
+   wall_h=   3.00  m=21.13 g  sig_100g= 14.1 MPa  d=2.10 mm  f= 110 Hz
+   wall_h=   4.00  m=21.89 g  sig_100g= 10.3 MPa  d=1.48 mm  f= 131 Hz
+   wall_h=   5.00  m=22.65 g  sig_100g=  7.9 MPa  d=1.13 mm  f= 150 Hz
+   wall_h=   6.00  m=23.40 g  sig_100g=  6.2 MPa  d=0.93 mm  f= 165 Hz
+   wall_h=   7.00  m=24.16 g  sig_100g=  5.0 MPa  d=0.80 mm  f= 178 Hz
+   wall_h=   8.00  m=24.92 g  sig_100g=  4.2 MPa  d=0.72 mm  f= 189 Hz
+
+Sweep wheelbase:
+   wheelbase= 135.00  m=21.65 g  sig_100g=  5.2 MPa  d=0.72 mm  f= 188 Hz
+   wheelbase= 140.00  m=22.23 g  sig_100g=  5.5 MPa  d=0.78 mm  f= 180 Hz
+   wheelbase= 145.00  m=22.82 g  sig_100g=  5.9 MPa  d=0.85 mm  f= 173 Hz
+   wheelbase= 150.00  m=23.40 g  sig_100g=  6.2 MPa  d=0.93 mm  f= 165 Hz
+   wheelbase= 155.00  m=23.64 g  sig_100g=  6.5 MPa  d=1.28 mm  f= 141 Hz
+   wheelbase= 160.00  m=23.88 g  sig_100g=  6.9 MPa  d=1.71 mm  f= 122 Hz
+
+Data disimpan: /home/user/frame/data/analysis_v2.json

@@ -1,9 +1,14 @@
-# F3-ABS — Frame Drone 3 Inci True-X, Cetak 3D ABS, Minimalis & Kokoh
+# F3-ABS & F3-V2 — Frame Drone 3 Inci True-X, Cetak 3D ABS
 
-Frame drone FPV **3 inci** yang dioptimalkan untuk **cetak 3D FDM bahan ABS**, dengan
-prioritas: **seringan mungkin, tetap kokoh, sesederhana mungkin dicetak**. Seluruh geometri
-dihasilkan secara parametrik (Python), disimulasikan dengan model balok kantilever, lalu
-dirender menjadi gambar teknik (JPG) dan diekspor menjadi STL siap slicer.
+Dua varian frame drone FPV **3 inci** yang dioptimalkan untuk **cetak 3D FDM bahan ABS**:
+
+- **F3-ABS** — satu lembar, *paling ringan* (18,03 g), minimalis kokoh (pelat + rusuk T).
+- **F3-V2** — *varian futuristik dua pelat* (bottom + top plate) disambung **6 stand-off
+  M2×25**, lengan bersisi guard saluran U, kamera di antara pelat, baterai di atas
+  (23,40 g cetak — lebih kuat: SF 4,8 vs 3,4).
+
+Keduanya dirancang parametrik (Python), disimulasikan dengan model balok kantilever,
+dirender menjadi gambar teknik (JPG), dan diekspor menjadi STL siap slicer.
 
 | Ringkasan | Nilai |
 |---|---|
@@ -18,6 +23,7 @@ dirender menjadi gambar teknik (JPG) dan diekspor menjadi STL siap slicer.
 | Kamera | micro 19×19 mm, tilt 20° |
 | Baterai | 3S/4S 450–650 mAh, strap lebar di punggung pelat tengah |
 | Cetak | 1 lembar, tanpa support, PETG/ABS, nozzle 0.4 mm, layer 0.2 mm |
+| **Varian F3-V2** | dua pelat + 6 stand-off M2×25, guard sisi saluran U, 23,40 g cetak → [docs/DESIGN_V2.md](docs/DESIGN_V2.md) |
 
 ![Isometrik atas](design/01_iso_atas.jpg)
 
@@ -33,6 +39,7 @@ dirender menjadi gambar teknik (JPG) dan diekspor menjadi STL siap slicer.
 - [7. Perakitan & daftar komponen](#7-perakitan--daftar-komponen)
 - [8. Reproduksi / ubah ukuran](#8-reproduksi--ubah-ukuran)
 - [9. Batasan & catatan rekayasa](#9-batasan--catatan-rekayasa)
+- [10. Varian F3-V2 — dua pelat + stand-off M2×25](#10-varian-f3-v2--dua-pelat--stand-off-m225)
 
 ---
 
@@ -318,6 +325,50 @@ Dependensi: `numpy scipy shapely matplotlib` (Python 3.10+).
   *Mesh: repair / make solid* terlebih dahulu.
 - **Perkiraan massa** 18.03 g mengasumsikan 100% infill tanpa dukungan/brim. Cetak nyata bisa
   ±5% lebih berat karena seam, brim, dan variasi ekstrusi.
+
+---
+
+## 10. Varian F3-V2 — dua pelat + stand-off M2×25
+
+Varian **futuristik** dengan arsitektur frame freestyle modern: **bottom plate** utuh
+(badan oktagon fasat, lengan bersudut, pad menunjuk) + **top plate** strip dengan garpu
+depan untuk kamera, disambung **6 stand-off M2×25 mm**. Lengan memakai **guard sisi dua
+dinding** (saluran U 2,8×6,0 mm) — I ≈ 424 mm⁴ (22× pelat datar) — kamera micro 19×19
+tilt 20° **di antara pelat**, baterai **di atas pelat atas** (2 slot strap).
+
+![Rakitan F3-V2](design/v2_01_iso_assembly.jpg)
+
+| | F3-ABS | **F3-V2** |
+|---|---|---|
+| Massa cetak | **18,03 g** | 23,40 g (+ stand-off ±2,1 g) |
+| σ impak 100 g | 8,77 MPa (SF 3,4) | **6,22 MPa (SF 4,8)** |
+| Frekuensi lentur | 188 Hz | 165 Hz (yaw 82 Hz) |
+| Cetak | 1 lembar | 2 lembar + 6 stand-off M2×25 |
+| Gaya | minimalis | futuristik fasat, dua pelat |
+
+Hasil sapuan ukuran, validasi antar-komponen, panduan cetak & perakitan V2:
+**[`docs/DESIGN_V2.md`](docs/DESIGN_V2.md)** · log: [`docs/simulation_log_v2.txt`](docs/simulation_log_v2.txt)
+
+**Gambar V2** (`design/`): [01 rakitan](design/v2_01_iso_assembly.jpg) ·
+[02 tampak bawah](design/v2_02_iso_bawah.jpg) ·
+[03 pelat bawah](design/v2_03_bottom_dimensions.jpg) ·
+[04 pelat atas](design/v2_04_top_plate.jpg) ·
+[05 penampang](design/v2_05_sections.jpg) ·
+[06 exploded](design/v2_06_exploded.jpg) ·
+[07 simulasi](design/v2_07_simulation.jpg) ·
+[08 elevasi](design/v2_08_front_side.jpg)
+
+**STL V2**: `design/F3-V2_bottom.stl` (13 620 segitiga) · `design/F3-V2_top.stl`
+(2 418 segitiga); volume mesh 22 600 mm³ → 23,50 g vs geometri 23,40 g.
+
+**Reproduksi V2:**
+
+```bash
+python3 scripts/geometry_v2.py   # parameter, massa, validasi
+python3 scripts/analysis_v2.py   # simulasi + sapuan → data/analysis_v2.json
+python3 scripts/render_v2.py     # 8 gambar JPG → design/v2_*.jpg
+python3 scripts/export_v2.py     # STL → design/F3-V2_*.stl
+```
 
 ---
 
